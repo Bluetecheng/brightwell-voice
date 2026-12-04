@@ -9,7 +9,7 @@
     {
       // Same D1 database the Brightwell website uses.
       "binding": "DB",
-      "database_name": "brightwell",
+      "database_name": "insuranceagentdb",
       "database_id": "e5086aa7-f0f8-470c-bf7b-6cc2d58d5a85",
       "migrations_dir": "migrations"
     }

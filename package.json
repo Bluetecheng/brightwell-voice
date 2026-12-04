@@ -8,8 +8,8 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "db:migrate:local": "wrangler d1 migrations apply brightwell --local",
-    "db:migrate:remote": "wrangler d1 migrations apply brightwell --remote",
+    "db:migrate:local": "wrangler d1 migrations apply insuranceagentdb --local",
+    "db:migrate:remote": "wrangler d1 migrations apply insuranceagentdb --remote",
     "vapi:push": "node scripts/push-assistant.mjs"
   },
   "dependencies": {
