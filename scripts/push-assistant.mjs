@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Upserts the Vapi function tools and the assistant from vapi/*.json.
 // Dry run by default; pass --apply to write. Required env: VAPI_API_KEY, WORKER_URL,
-// VAPI_CREDENTIAL_ID, VOICE_ID. Optional: AGENCY_NAME, TRANSFER_NUMBER, VAPI_MODEL, VAPI_MODEL_PROVIDER.
+// VAPI_CREDENTIAL_ID, VOICE_ID. Optional: AGENCY_NAME, TRANSFER_NUMBER, VAPI_MODEL, VAPI_MODEL_PROVIDER,
+// VOICE_PROVIDER (default 11labs), VOICE_MODEL (default eleven_multilingual_v2; set to "" for providers without models).
 import { readFileSync } from "node:fs";
 
 const apply = process.argv.includes("--apply");
@@ -11,6 +12,8 @@ const env = {
   TRANSFER_NUMBER: "+17143252629",
   VAPI_MODEL: "gpt-4.1-mini",
   VAPI_MODEL_PROVIDER: "openai",
+  VOICE_PROVIDER: "11labs",
+  VOICE_MODEL: "eleven_multilingual_v2",
   ...process.env,
 };
 for (const k of ["VAPI_API_KEY", "WORKER_URL", "VAPI_CREDENTIAL_ID", "VOICE_ID"]) {
@@ -44,6 +47,10 @@ for (const tool of JSON.parse(readFileSync("vapi/tools.json", "utf8"))) {
 
 const prompt = fill(readFileSync("vapi/system-prompt.md", "utf8"));
 const assistant = JSON.parse(fill(readFileSync("vapi/assistant.json", "utf8")).replace('"{{TOOL_IDS}}"', JSON.stringify(toolIds)));
+if (!assistant.voice.model) delete assistant.voice.model;
+for (const k of ["VAPI_API_KEY", "VOICE_ID"]) {
+  if (apply && /[<>]/.test(env[k] ?? "")) { console.error(`${k} still has a <placeholder>; paste the real value.`); process.exit(1); }
+}
 assistant.model.messages[0].content = prompt;
 
 const existing = env.VAPI_API_KEY ? (await vapi("GET", "/assistant")).find((a) => a.name === assistant.name) : null;

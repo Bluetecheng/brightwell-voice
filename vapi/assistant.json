@@ -20,7 +20,7 @@
       { "type": "endCall" }
     ]
   },
-  "voice": { "provider": "11labs", "voiceId": "{{VOICE_ID}}", "model": "eleven_multilingual_v2" },
+  "voice": { "provider": "{{VOICE_PROVIDER}}", "voiceId": "{{VOICE_ID}}", "model": "{{VOICE_MODEL}}" },
   "artifactPlan": { "recordingEnabled": false, "transcriptPlan": { "enabled": true } },
   "analysisPlan": {
     "summaryPlan": {
