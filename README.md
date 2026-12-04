@@ -15,7 +15,7 @@ Both POST routes require `Authorization: Bearer $VAPI_SECRET` (or legacy `X-Vapi
 
 ## Develop
 ```sh
-npm install --legacy-peer-deps
+npm install
 npm test          # 52 tests, run inside the Workers runtime with a real local D1
 npm run typecheck
 ```
