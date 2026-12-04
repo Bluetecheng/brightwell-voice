@@ -8,7 +8,7 @@ const apply = process.argv.includes("--apply");
 const API = "https://api.vapi.ai";
 const env = {
   AGENCY_NAME: "Brightwell Insurance",
-  TRANSFER_NUMBER: "+17145550100",
+  TRANSFER_NUMBER: "+17143252629",
   VAPI_MODEL: "gpt-4.1-mini",
   VAPI_MODEL_PROVIDER: "openai",
   ...process.env,

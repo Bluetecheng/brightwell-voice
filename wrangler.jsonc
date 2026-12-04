@@ -20,8 +20,8 @@
     // Mon..Sun, "HH:MM-HH:MM" or "" for closed
     "BUSINESS_HOURS": "{\"mon\":\"09:00-17:00\",\"tue\":\"09:00-17:00\",\"wed\":\"09:00-17:00\",\"thu\":\"09:00-17:00\",\"fri\":\"09:00-17:00\",\"sat\":\"\",\"sun\":\"\"}",
     "APPOINTMENT_MINUTES": "30",
-    "SHARED_MAILBOX": "office@brightwell.example",
-    "TRANSFER_NUMBER": "+17145550100",
+    "SHARED_MAILBOX": "lamado@roiblueprint.com",
+    "TRANSFER_NUMBER": "+17143252629",
     "LEADS_BASE_URL": "https://brightwell.example/admin/leads",
     // carrier name -> 24/7 claims number
     "CARRIERS": "{\"Example Mutual\":\"+18005550111\"}"

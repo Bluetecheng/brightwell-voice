@@ -10,6 +10,8 @@ export default defineConfig(async () => {
         miniflare: {
           bindings: {
             VAPI_SECRET: "test-secret",
+            SHARED_MAILBOX: "office@brightwell.example",
+            TRANSFER_NUMBER: "+17145550100",
             GRAPH_TENANT_ID: "t",
             GRAPH_CLIENT_ID: "c",
             GRAPH_CLIENT_SECRET: "s",
