@@ -1,0 +1,229 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "create_lead",
+      "description": "Save a new-business request (quote) as a lead. Call once you have name, phone, ZIP, insurance type and a short description. Returns lead_id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Caller's full name"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Callback number. Omit to use the number they're calling from."
+          },
+          "email": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string",
+            "description": "5-digit ZIP code"
+          },
+          "insurance_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "home",
+              "renters",
+              "condo",
+              "fire",
+              "landlord",
+              "commercial",
+              "workers_comp",
+              "commercial_auto",
+              "umbrella",
+              "motorcycle",
+              "life",
+              "health",
+              "other"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "description": "Short description of what they need. No sensitive numbers."
+          },
+          "preferred_callback": {
+            "type": "string",
+            "description": "Best time to call back, in the caller's words"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "insurance_type",
+          "language"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_availability",
+      "description": "Get up to 3 open appointment times with a licensed agent who speaks the caller's language and handles this type of insurance.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "insurance_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "home",
+              "renters",
+              "condo",
+              "fire",
+              "landlord",
+              "commercial",
+              "workers_comp",
+              "commercial_auto",
+              "umbrella",
+              "motorcycle",
+              "life",
+              "health",
+              "other"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Optional YYYY-MM-DD to start looking from, if the caller asks for a later day"
+          }
+        },
+        "required": [
+          "insurance_type",
+          "language"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "book_appointment",
+      "description": "Book one of the times returned by check_availability. Requires a lead_id from create_lead.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "description": "slot_id exactly as returned by check_availability"
+          },
+          "lead_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "office"
+            ],
+            "description": "Phone call or office visit"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "slot_id",
+          "lead_id",
+          "language"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "take_message",
+      "description": "Leave a message for the office: existing policyholder requests (claims, billing, changes, cancellations) or anything you can't handle.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Callback number. Omit to use the number they're calling from."
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "claim",
+              "billing",
+              "change",
+              "cancel",
+              "quote",
+              "other"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "description": "What they need, in a sentence or two. No sensitive numbers."
+          },
+          "is_policyholder": {
+            "type": "boolean"
+          },
+          "carrier": {
+            "type": "string",
+            "description": "Insurance company, for claims"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "topic",
+          "body",
+          "language"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "office_status",
+      "description": "Is the office open right now (can the call be transferred to a person)? Also returns the local time and the next opening time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "language"
+        ]
+      }
+    }
+  }
+]

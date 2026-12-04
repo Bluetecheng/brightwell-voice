@@ -1,0 +1,39 @@
+{
+  "name": "{{AGENCY_NAME}} Receptionist",
+  "firstMessage": "Thanks for calling {{AGENCY_NAME}}, gracias por llamar. I'm the agency's virtual assistant and this call is transcribed; soy la asistente virtual y esta llamada se transcribe. How can I help you? ¿En qué le puedo ayudar?",
+  "firstMessageMode": "assistant-speaks-first",
+  "transcriber": { "provider": "deepgram", "model": "nova-3", "language": "multi" },
+  "model": {
+    "provider": "{{VAPI_MODEL_PROVIDER}}",
+    "model": "{{VAPI_MODEL}}",
+    "temperature": 0.3,
+    "messages": [{ "role": "system", "content": "{{SYSTEM_PROMPT}}" }],
+    "toolIds": "{{TOOL_IDS}}",
+    "tools": [
+      {
+        "type": "transferCall",
+        "destinations": [
+          { "type": "number", "number": "{{TRANSFER_NUMBER}}", "description": "agency_en: transfer an English-speaking caller to staff", "message": "Sure, I'm connecting you with someone at the office now." },
+          { "type": "number", "number": "{{TRANSFER_NUMBER}}", "description": "agency_es: transfer a Spanish-speaking caller to staff", "message": "Con gusto, le comunico con alguien de la oficina." }
+        ]
+      },
+      { "type": "endCall" }
+    ]
+  },
+  "voice": { "provider": "11labs", "voiceId": "{{VOICE_ID}}", "model": "eleven_multilingual_v2" },
+  "artifactPlan": { "recordingEnabled": false, "transcriptPlan": { "enabled": true } },
+  "analysisPlan": {
+    "summaryPlan": {
+      "enabled": true,
+      "messages": [
+        { "role": "system", "content": "Summarize this insurance-agency phone call for the agent in 2-4 English sentences: who called, the caller's language, what they need (type of insurance), what was done (lead, appointment, message, transfer) and any follow-up. Never include SSNs, dates of birth, license, bank or card numbers." },
+        { "role": "user", "content": "Here is the transcript:\n\n{{transcript}}\n\n" }
+      ]
+    }
+  },
+  "serverMessages": ["end-of-call-report"],
+  "server": { "url": "{{WORKER_URL}}/vapi/events", "credentialId": "{{VAPI_CREDENTIAL_ID}}" },
+  "endCallPhrases": ["goodbye", "adiós", "hasta luego"],
+  "silenceTimeoutSeconds": 20,
+  "maxDurationSeconds": 900
+}

@@ -5,6 +5,7 @@ import { handleEndOfCall, type EndOfCallReport } from "./events";
 import { graphFromEnv, type GraphApi } from "./graph";
 import { createLead } from "./tools/createLead";
 import { bookAppointment, checkAvailability } from "./tools/scheduling";
+import { officeStatus } from "./tools/officeStatus";
 import { takeMessage } from "./tools/takeMessage";
 import { parseToolCalls, ToolError, toolResponse, type ToolContext, type ToolHandler, type ToolResult } from "./vapi";
 
@@ -13,6 +14,7 @@ export const TOOLS: Record<string, ToolHandler> = {
   check_availability: checkAvailability,
   book_appointment: bookAppointment,
   take_message: takeMessage,
+  office_status: officeStatus,
 };
 
 export interface AppDeps { graph?: (env: Env) => GraphApi; now?: () => Date }
