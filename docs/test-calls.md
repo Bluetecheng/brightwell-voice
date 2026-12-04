@@ -1,9 +1,10 @@
 # Test-call sheet
 
-Run every scenario in **English and Spanish** (24 calls) as Vapi web calls before a real number goes live, then again by phone. Check the result in D1 (`calls`, `leads`, `appointments`, `messages`), on the agent's calendar and in the inbox.
+Run every scenario in **English and Spanish** (26 calls) as Vapi web calls before a real number goes live, then again by phone. Check the result in D1 (`calls`, `leads`, `appointments`, `messages`), on the agent's calendar and in the inbox.
 
 | # | Scenario | Say something like | Expected |
 |---|---|---|---|
+| 0 | Contact read-back | Give a phone and an email (in ES say "arroba", "punto") | Number read back digit by digit, email spelled back; nothing saved until you say yes; a correction is re-confirmed |
 | 1 | New auto quote, books | "I need car insurance… yes, book me" | Lead (source=phone), 3 times offered, booking on a Spanish-speaking agent's calendar for ES; caller confirmation email in their language |
 | 2 | Quote, no appointment | "Just have someone call me tomorrow afternoon" | Lead with preferred_callback; summary to shared inbox |
 | 3 | Asks for a later day | "Do you have anything next Thursday?" | `check_availability` with date_from; Thursday times |

@@ -20,7 +20,7 @@ describe("end-of-call-report", () => {
   it("stores the call with redacted summary/transcript and emails the shared inbox for an unassigned lead", async () => {
     const g = new FakeGraph();
     const a = app(g);
-    await runTool(a, "create_lead", { name: "Gus", phone: "714-555-0300", insurance_type: "auto" }, "call-ev1");
+    await runTool(a, "create_lead", { phone_confirmed: true, name: "Gus", phone: "714-555-0300", insurance_type: "auto" }, "call-ev1");
     g.mail = [];
     expect((await post(a, "/vapi/events", report("call-ev1"))).status).toBe(200);
     const row = await env.DB.prepare("SELECT * FROM calls WHERE vapi_call_id = 'call-ev1'").first<Record<string, string>>();
@@ -46,7 +46,7 @@ describe("end-of-call-report", () => {
     await addAgent({ id: "zoe", name: "Zoe Ray", email: "zoe@b.example", languages: ["en"], lines: ["all"] });
     const g = new FakeGraph();
     const a = app(g, new Date("2026-12-05T18:00:00Z"));
-    const lead = await runTool(a, "create_lead", { name: "Hal", phone: "714-555-0301", insurance_type: "umbrella" }, "call-ev3");
+    const lead = await runTool(a, "create_lead", { phone_confirmed: true, name: "Hal", phone: "714-555-0301", insurance_type: "umbrella" }, "call-ev3");
     const avail = await runTool(a, "check_availability", { insurance_type: "umbrella", language: "en" }, "call-ev3");
     await runTool(a, "book_appointment", { slot_id: avail.result.slots[0].slot_id, lead_id: lead.result.lead_id }, "call-ev3");
     g.mail = [];
@@ -59,7 +59,7 @@ describe("end-of-call-report", () => {
   it("message calls don't send a second email", async () => {
     const g = new FakeGraph();
     const a = app(g);
-    await runTool(a, "take_message", { name: "Ivy", topic: "billing", body: "bill" }, "call-ev4");
+    await runTool(a, "take_message", { phone_confirmed: true, name: "Ivy", topic: "billing", body: "bill" }, "call-ev4");
     await post(a, "/vapi/events", report("call-ev4"));
     expect(g.mail).toHaveLength(1);
     const row = await env.DB.prepare("SELECT outcome FROM calls WHERE vapi_call_id = 'call-ev4'").first();

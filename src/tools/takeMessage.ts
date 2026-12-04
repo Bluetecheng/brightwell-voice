@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { messageNotice } from "../email";
 import { t } from "../i18n";
-import { normalizePhone, redactSensitive } from "../sanitize";
-import { ToolError, type ToolHandler } from "../vapi";
-import { LangSchema, parseArgs } from "./common";
+import { redactSensitive } from "../sanitize";
+import type { ToolHandler } from "../vapi";
+import { confirmedContact, LangSchema, parseArgs } from "./common";
 
 const Args = z.object({
   name: z.string().trim().min(1).max(120),
   phone: z.string().optional(),
+  phone_confirmed: z.boolean().default(false),
   topic: z.enum(["claim", "billing", "change", "cancel", "quote", "other"]),
   body: z.string().trim().min(1).max(2000),
   is_policyholder: z.boolean().default(false),
@@ -17,8 +18,7 @@ const Args = z.object({
 
 export const takeMessage: ToolHandler = async (raw, ctx) => {
   const a = parseArgs(Args, raw);
-  const phone = normalizePhone(a.phone) ?? (a.phone ? null : normalizePhone(ctx.customerNumber));
-  if (!phone) throw new ToolError(t(a.language, "bad_phone"));
+  const { phone } = confirmedContact(a, ctx.customerNumber);
   const body = redactSensitive(a.body);
 
   await ctx.db

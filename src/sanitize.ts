@@ -28,3 +28,33 @@ export function redactSensitive(text: string | null | undefined): string {
     return n === 9 || n >= 12 ? "[redacted]" : run;
   });
 }
+
+const SPOKEN: [RegExp, string][] = [
+  [/\s+(at|arroba)\s+/gi, "@"],
+  [/\s+(dot|punto)\s+/gi, "."],
+  [/\s+(underscore|guion bajo|guión bajo)\s+/gi, "_"],
+  [/\s+(dash|hyphen|guion|guión)\s+/gi, "-"],
+];
+
+/** Turn a transcribed email ("ana at example dot com", "ana arroba gmail punto com") into a plain address. */
+export function normalizeSpokenEmail(raw: string | null | undefined): string | undefined {
+  if (!raw || !raw.trim()) return undefined;
+  let s = ` ${raw.trim().toLowerCase()} `;
+  for (const [re, rep] of SPOKEN) s = s.replace(re, rep);
+  return s.replace(/\s+/g, "");
+}
+
+/** "+17145550123" → "714-555-0123" for read-back. */
+export function speakPhone(e164: string): string {
+  const d = e164.replace(/\D/g, "");
+  return d.length === 11 && d.startsWith("1") ? `${d.slice(1, 4)}-${d.slice(4, 7)}-${d.slice(7)}` : e164;
+}
+
+/** "ana.p@gmail.com" → "a n a dot p at gmail dot com" (en) / "… punto … arroba …" (es). */
+export function spellEmail(email: string, lang: "en" | "es"): string {
+  const [user = "", domain = ""] = email.split("@");
+  const dot = lang === "es" ? "punto" : "dot";
+  const at = lang === "es" ? "arroba" : "at";
+  const spell = (s: string) => s.split("").map((c) => (c === "." ? dot : c === "_" ? (lang === "es" ? "guion bajo" : "underscore") : c === "-" ? (lang === "es" ? "guion" : "dash") : c)).join(" ");
+  return `${spell(user)} ${at} ${domain.split(".").join(` ${dot} `)}`;
+}

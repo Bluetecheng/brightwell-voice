@@ -31,7 +31,7 @@ describe("router and auth", () => {
 
   it("parses string arguments", async () => {
     const res = await post(app(new FakeGraph()), "/vapi/tools",
-      toolCall("create_lead", JSON.stringify({ name: "Ana", insurance_type: "auto", language: "es" })));
+      toolCall("create_lead", JSON.stringify({ phone_confirmed: true, name: "Ana", insurance_type: "auto", language: "es" })));
     const body = (await res.json()) as { results: { result?: string }[] };
     expect(JSON.parse(body.results[0]!.result!).ok).toBe(true);
   });

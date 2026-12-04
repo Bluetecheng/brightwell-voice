@@ -16,7 +16,7 @@ Both POST routes require `Authorization: Bearer $VAPI_SECRET` (or legacy `X-Vapi
 ## Develop
 ```sh
 npm install --legacy-peer-deps
-npm test          # 46 tests, run inside the Workers runtime with a real local D1
+npm test          # 52 tests, run inside the Workers runtime with a real local D1
 npm run typecheck
 ```
 
@@ -45,3 +45,4 @@ npm run typecheck
 - Slots: 30 min, at least 1 hour out, the next 5 business days, up to 3 offered at least 2 hours apart. A Graph mailbox the app can't read counts as busy, never free. A unique index on `(agent_id, start_at)` blocks double bookings.
 - The appointment goes on the agent's calendar without inviting the caller. The caller gets the agency's own confirmation email in their language instead of an English Outlook invite.
 - Calls that end in a message send one email (the message), not two.
+- Nothing is saved until the caller confirms the read-back: `create_lead` and `take_message` refuse without `phone_confirmed: true` (and `email_confirmed: true` when an email is given), and answer with the exact digits or spelling to read back. Spoken emails ("ana arroba gmail punto com") are normalized first.

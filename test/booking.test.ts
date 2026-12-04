@@ -14,7 +14,7 @@ beforeAll(async () => {
 });
 
 async function newLead(a: ReturnType<typeof app>, phone: string, type = "auto", language = "en", email?: string) {
-  const r = await runTool(a, "create_lead", { name: "Test Caller", phone, insurance_type: type, language, email });
+  const r = await runTool(a, "create_lead", { phone_confirmed: true, name: "Test Caller", phone, insurance_type: type, language, email, email_confirmed: true });
   return r.result.lead_id as string;
 }
 

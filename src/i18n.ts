@@ -13,6 +13,18 @@ const STRINGS = {
     en: "I couldn't understand that phone number. Please ask the caller to repeat it, digit by digit.",
     es: "No entendí bien ese número de teléfono. Pídale a la persona que lo repita, dígito por dígito.",
   },
+  confirm_phone: {
+    en: "Not saved yet. Read the number back to the caller digit by digit: {phone}. Ask if it's correct, then call again with phone_confirmed true.",
+    es: "Todavía no se guardó. Repita el número dígito por dígito: {phone}. Pregunte si es correcto y vuelva a llamar con phone_confirmed en true.",
+  },
+  confirm_email: {
+    en: "Not saved yet. Spell the email back to the caller: {email}. Ask if it's correct, then call again with email_confirmed true.",
+    es: "Todavía no se guardó. Deletree el correo: {email}. Pregunte si es correcto y vuelva a llamar con email_confirmed en true.",
+  },
+  bad_email: {
+    en: "That email doesn't look complete. Ask the caller to spell it again, letter by letter.",
+    es: "Ese correo no parece completo. Pídale que lo deletree de nuevo, letra por letra.",
+  },
   bad_input: {
     en: "Some details were missing or unclear: {fields}. Please ask the caller for them.",
     es: "Faltan o no están claros algunos datos: {fields}. Por favor pídaselos a la persona.",

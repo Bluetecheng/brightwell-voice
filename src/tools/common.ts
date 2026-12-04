@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { t, type Lang } from "../i18n";
+import { normalizePhone, normalizeSpokenEmail, speakPhone, spellEmail } from "../sanitize";
 import { ToolError } from "../vapi";
 
 export const LangSchema = z.enum(["en", "es"]).default("en");
@@ -20,3 +21,23 @@ export function parseArgs<S extends z.ZodTypeAny>(schema: S, args: unknown): z.o
 }
 
 export const leadUrl = (base: string, id: string) => `${base.replace(/\/$/, "")}/${id}`;
+
+
+/**
+ * Resolve the callback number and optional email, and require that the caller confirmed each.
+ * Throws a ToolError telling the assistant exactly what to read back.
+ */
+export function confirmedContact(
+  a: { phone?: string; phone_confirmed?: boolean; email?: string; email_confirmed?: boolean; language: Lang },
+  customerNumber: string | null,
+): { phone: string; email: string | undefined } {
+  const phone = a.phone ? normalizePhone(a.phone) : normalizePhone(customerNumber);
+  if (!phone) throw new ToolError(t(a.language, "bad_phone"));
+  if (!a.phone_confirmed) throw new ToolError(t(a.language, "confirm_phone", { phone: speakPhone(phone) }));
+  const email = normalizeSpokenEmail(a.email);
+  if (email !== undefined) {
+    if (!z.string().email().max(200).safeParse(email).success) throw new ToolError(t(a.language, "bad_email"));
+    if (!a.email_confirmed) throw new ToolError(t(a.language, "confirm_email", { email: spellEmail(email, a.language) }));
+  }
+  return { phone, email };
+}
