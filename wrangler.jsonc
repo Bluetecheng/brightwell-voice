@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brightwell-voice",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      // Same D1 database the Brightwell website uses.
+      "binding": "DB",
+      "database_name": "brightwell",
+      "database_id": "REPLACE_WITH_BRIGHTWELL_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "AGENCY_NAME": "Brightwell Insurance",
+    "TIMEZONE": "America/Los_Angeles",
+    // Mon..Sun, "HH:MM-HH:MM" or "" for closed
+    "BUSINESS_HOURS": "{\"mon\":\"09:00-17:00\",\"tue\":\"09:00-17:00\",\"wed\":\"09:00-17:00\",\"thu\":\"09:00-17:00\",\"fri\":\"09:00-17:00\",\"sat\":\"\",\"sun\":\"\"}",
+    "APPOINTMENT_MINUTES": "30",
+    "SHARED_MAILBOX": "office@brightwell.example",
+    "TRANSFER_NUMBER": "+17145550100",
+    "LEADS_BASE_URL": "https://brightwell.example/admin/leads",
+    // carrier name -> 24/7 claims number
+    "CARRIERS": "{\"Example Mutual\":\"+18005550111\"}"
+    // Secrets (wrangler secret put): VAPI_SECRET, GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET
+  }
+}
